@@ -96,8 +96,8 @@ const FADE_MS = 400;    // text fade-out time before a new line appears
 
 // Times are when each lyric should be fully visible, in seconds
 const introLines = [
-  { text: "Senuka was a girl in a village doing alright",        time: 2 },
-  { text: "Then he became a performative alpha male overnight",  time: 6 },
+  { text: "Senuka was a girl in a village doing alright",        time: 3 },
+  { text: "Then he became a performative alpha male overnight",  time: 7 },
   { text: "Now he's gotta learn how to do it right",             time: 10 },
   { text: "So much to learn and see.....",                       time: 15 },
   { text: "Time to test his performativeness",                   time: 19 },
