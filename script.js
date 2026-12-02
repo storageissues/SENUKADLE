@@ -91,13 +91,13 @@ function updateCurrentRow() {
     tile.classList.toggle("filled", Boolean(letters[i]));
   }
 }
-const INTRO_END = 30;   // song stops at 0:28
+const INTRO_END = 28;   // song stops at 0:28
 const FADE_MS = 400;    // text fade-out time before a new line appears
 
 // Times are when each lyric should be fully visible, in seconds
 const introLines = [
-  { text: "Senuka was a girl in a village doing alright",        time: 5 },
-  { text: "Then he became a performative alpha male overnight",  time: 8 },
+  { text: "Senuka was a girl in a village doing alright",        time:  },
+  { text: "Then he became a performative alpha male overnight",  time: 6 },
   { text: "Now he's gotta learn how to do it right",             time: 10 },
   { text: "So much to learn and see.....",                       time: 15 },
   { text: "Time to test his performativeness",                   time: 19 },
