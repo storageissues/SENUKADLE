@@ -91,7 +91,7 @@ function updateCurrentRow() {
     tile.classList.toggle("filled", Boolean(letters[i]));
   }
 }
-const INTRO_END = 28;   // song stops at 0:28
+const INTRO_END = 30;   // song stops at 0:28
 const FADE_MS = 400;    // text fade-out time before a new line appears
 
 // Times are when each lyric should be fully visible, in seconds
