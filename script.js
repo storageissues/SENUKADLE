@@ -98,11 +98,11 @@ const FADE_MS = 400;    // text fade-out time before a new line appears
 const introLines = [
   { text: "Senuka was a girl in a village doing alright",        time: 6 },
   { text: "Then he became a performative alpha male overnight",  time: 9 },
-  { text: "Now he's gotta learn how to do it right",             time: 12 },
+  { text: "Now he's gotta learn how to do it right",             time: 13 },
   { text: "So much to learn and see.....",                       time: 15 },
   { text: "Time to test his performativeness",                   time: 18 },
   { text: "Visakha 01 and 01 proudly presents,",                 time: 23 },
-  { text: "SENUKADLE",                                           time: 29.5 }
+  { text: "SENUKADLE",                                           time: 29}
 ];
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
