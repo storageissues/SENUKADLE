@@ -101,7 +101,7 @@ const introLines = [
   { text: "Now He's Gotta Learn How to Do it Right",             time: 12 },
   { text: "So Much to Learn and See.....",                       time: 15 },
   { text: "To Officially Test His Performativeness",             time: 16.5 },
-  { text: "Visakha 01 and 01 Proudly Present,",                 time: 22 },
+  { text: "Visakha 01 & 01 Proudly Present,",                 time: 22 },
   { text: "SENUKADLE 2026",                                     time: 29, title: true }
 ];
 
@@ -111,34 +111,48 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let bowTimer = null;
 
 function startBows(text) {
+  const screen = document.getElementById("intro-screen");
   const rect = text.getBoundingClientRect();
-  const midY = rect.top + rect.height / 2;
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
 
-  bowTimer = setInterval(() => {
-    const bow = document.createElement("div");
-    bow.textContent = "🎀";
-    bow.style.position = "fixed";
-    bow.style.pointerEvents = "none";
-    bow.style.zIndex = "1002";
-    bow.style.left = (rect.left + Math.random() * rect.width) + "px";
-    bow.style.top = (midY + (Math.random() - 0.5) * rect.height * 0.5) + "px";
-    bow.style.fontSize = (22 + Math.random() * 26) + "px";
-    bow.className = "bow";
-    document.body.appendChild(bow);
+  // far enough to fly past the corners of the screen
+  const reach = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 120;
 
-    const angle = Math.random() * Math.PI * 2;
-    const dist = 80 + Math.random() * 140;
-    const dx = Math.cos(angle) * dist;
-    const dy = Math.sin(angle) * dist - 40;
+  function burst(count) {
+    for (let i = 0; i < count; i++) {
+      const bow = document.createElement("div");
+      bow.className = "bow";
+      bow.textContent = "🎀";
+      bow.style.position = "fixed";
+      bow.style.pointerEvents = "none";
+      bow.style.zIndex = "0";            // behind the text
+      bow.style.left = cx + "px";
+      bow.style.top = cy + "px";
+      bow.style.fontSize = (24 + Math.random() * 40) + "px";
+      screen.appendChild(bow);           // inside the intro screen, so the text sits on top
 
-    bow.animate([
-      { transform: "translate(-50%, -50%) scale(0)", opacity: 0 },
-      { transform: "translate(-50%, -50%) scale(1.3)", opacity: 1, offset: 0.2 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 }
-    ], { duration: 1400, easing: "ease-out" });
+      const angle = Math.random() * Math.PI * 2;
+      const dist = reach * (0.5 + Math.random() * 0.7);
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      const rot = (Math.random() - 0.5) * 720;
 
-    setTimeout(() => bow.remove(), 1400);
-  }, 120);
+      const anim = bow.animate([
+        { transform: "translate(-50%, -50%) scale(0) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${rot}deg)`, opacity: 1, offset: 0.85 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${rot}deg)`, opacity: 0 }
+      ], {
+        duration: 1300 + Math.random() * 900,
+        easing: "cubic-bezier(0.1, 0.8, 0.3, 1)"   // fast pop out, then slows down
+      });
+
+      anim.onfinish = () => bow.remove();
+    }
+  }
+
+  burst(50);                                  // big first explosion
+  bowTimer = setInterval(() => burst(18), 600); // smaller bursts until the doors open
 }
 
 function stopBows() {
