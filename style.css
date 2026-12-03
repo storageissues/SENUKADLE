@@ -224,12 +224,10 @@ input:disabled {
   z-index: 1000;
 }
 
-#intro-text {
-  color: white;
-  font-size: 28px;
-  min-height: 80px;
-  opacity: 0;
-  transition: opacity 0.4s;
+#intro-text.title {
+  font-size: clamp(40px, 8vw, 110px);
+  font-weight: 900;
+  letter-spacing: 5px;
 }
 
 .door {
@@ -261,6 +259,11 @@ input:disabled {
 .door-left.open  { transform: translateX(-100%); }
 .door-right.open { transform: translateX(100%); }
 
+
+#intro-text {
+  position: relative;
+  z-index: 1;
+}
 
 .bow {
   position: fixed;
