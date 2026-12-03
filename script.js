@@ -34,6 +34,11 @@ const puzzles = [
     hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
     finalHint: "We collect them one by one" 
   }
+   {
+   answer: "poker",
+    hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
+    finalHint: "We collect them one by one" 
+  }
 ];
 
 let currentPuzzle = 0;
