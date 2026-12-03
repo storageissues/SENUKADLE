@@ -116,47 +116,56 @@ function startBows(text) {
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
 
-  // far enough to fly past the corners of the screen
-  const reach = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 120;
+  // put the text above the bows, no CSS needed
+  text.style.position = "relative";
+  text.style.zIndex = "2";
 
-  function burst(count) {
-    for (let i = 0; i < count; i++) {
-      const bow = document.createElement("div");
-      bow.className = "bow";
-      bow.textContent = "🎀";
-      bow.style.position = "fixed";
-      bow.style.pointerEvents = "none";
-      bow.style.zIndex = "0";            // behind the text
-      bow.style.left = cx + "px";
-      bow.style.top = cy + "px";
-      bow.style.fontSize = (24 + Math.random() * 40) + "px";
-      screen.appendChild(bow);           // inside the intro screen, so the text sits on top
+  // one layer that holds every bow, sitting behind the text
+  const layer = document.createElement("div");
+  layer.className = "bow";   // so stopBows() can remove it
+  layer.style.position = "fixed";
+  layer.style.inset = "0";
+  layer.style.zIndex = "1";
+  layer.style.pointerEvents = "none";
+  layer.style.overflow = "hidden";
+  screen.appendChild(layer);
 
-      const angle = Math.random() * Math.PI * 2;
-      const dist = reach * (0.5 + Math.random() * 0.7);
-      const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * dist;
-      const rot = (Math.random() - 0.5) * 720;
+  // far enough to leave the screen from the centre, even at the corners
+  const reach = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 150;
+  const COUNT = 70;
 
-      const anim = bow.animate([
-        { transform: "translate(-50%, -50%) scale(0) rotate(0deg)", opacity: 1 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${rot}deg)`, opacity: 1, offset: 0.85 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${rot}deg)`, opacity: 0 }
-      ], {
-        duration: 1300 + Math.random() * 900,
-        easing: "cubic-bezier(0.1, 0.8, 0.3, 1)"   // fast pop out, then slows down
-      });
+  for (let i = 0; i < COUNT; i++) {
+    const bow = document.createElement("div");
+    bow.textContent = "🎀";
+    bow.style.position = "absolute";
+    bow.style.left = cx + "px";
+    bow.style.top = cy + "px";
+    bow.style.fontSize = (24 + Math.random() * 40) + "px";
+    layer.appendChild(bow);
 
-      anim.onfinish = () => bow.remove();
-    }
+    // evenly spread angles with a little randomness, so it looks like an explosion
+    const angle = (i / COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+    const dist = reach * (0.7 + Math.random() * 0.5);
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    const rot = (Math.random() - 0.5) * 900;
+
+    bow.animate([
+      { transform: "translate(-50%, -50%) scale(0) rotate(0deg)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${rot}deg)`, opacity: 1 }
+    ], {
+      duration: 1800 + Math.random() * 800,
+      easing: "cubic-bezier(0.1, 0.8, 0.3, 1)",  // fast pop, then slows
+      fill: "forwards"
+    });
   }
 
-  burst(50);                                  // big first explosion
-  bowTimer = setInterval(() => burst(18), 600); // smaller bursts until the doors open
+  // remove the layer once the bows have flown off screen
+  bowTimer = setTimeout(() => layer.remove(), 2800);
 }
 
 function stopBows() {
-  clearInterval(bowTimer);
+  clearTimeout(bowTimer);
   bowTimer = null;
   document.querySelectorAll(".bow").forEach(b => b.remove());
 }
