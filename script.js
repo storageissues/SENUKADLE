@@ -606,22 +606,4 @@ input.addEventListener("keydown", function(event) {
 
 // Start game
 //introbutton
-// F3 = skip straight to the final birthday screen
-let finished = false;
-
-document.addEventListener("keydown", function(event) {
-  if (event.key !== "F3") return;
-  event.preventDefault();          // stops the browser's "find" search from opening
-  if (finished) return;            // so pressing it twice doesn't stack confetti
-  finished = true;
-
-  // shut down the intro if it's still running
-  const intro = document.getElementById("intro-screen");
-  if (intro) intro.style.display = "none";
-
-  stopBows();
-  const introMusic = document.getElementById("intro-music");
-  introMusic.pause();
-
-  finishGame();
-});
+new Image().src = "birthday-small.jpg";
