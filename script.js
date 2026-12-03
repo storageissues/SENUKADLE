@@ -476,7 +476,7 @@ function startConfetti() {
 // Final birthday screen
 
 // END MUSIC
-const END_START = 49;     // loop starts at 0:49
+const END_START = 50;     // loop starts at 0:49
 const END_STOP = 65;      // loop ends at 1:05
 const END_FADE_MS = 3000; // fade-in time
 const END_VOLUME = 1;     // 0 to 1
