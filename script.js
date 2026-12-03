@@ -502,7 +502,7 @@ birthday.innerHTML = `
   <p class="warning">(Pls Don't Turn Into a Serial Baby Killer)</p>
 
   <p class="signature">- VISAKHIAN 01 & 01 -</p>
- <img id="birthday-pic" src="birthday.jpg" alt="...">
+ <img id="birthday-pic" src="Birthday.png" alt="...">
 `;
 
 birthday.style.color = "#131B2B";
