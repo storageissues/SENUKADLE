@@ -1,38 +1,38 @@
 const puzzles = [
   {
     answer: "CAMEO",
-    hint: "The OG debating ship - LKA's 26 failed us (But it's fine, long distance works)",
-    finalHint: "Bro travelled 7000 kms to see u, be grateful senuka"
+    hint: "The OG Debating Ship - LKA's 26 Failed Us (We Support Long Distance ✊🏽✊🏽)",
+    finalHint: "Travelled 7000 kms to see u 🤳🏽🤳🏽",
   },
   {
     answer: "RUBIKS",
-    hint: "One of your only other passions except for debating (Yes he has other passions!!! Kaveesha could never ofc)",
-    finalHint: "Red, Orange, Yellow, Geen..."
+    hint: "One of Your Only Other Passions Except for Debating. Yes, He Has Other Passions!!! (Praying for Kaveesha)",
+    finalHint: "Red, Orange, Yellow, Green..."
   },
   {
     answer: "TEAM CHERRY",
-    hint: "Senuka: A man who’s very performative. Name the founding team of your most favourite indie game.",
-    finalHint: "Nest"
+    hint: "Senuka: A Man Very Performative. Here is a Hint:  An unlikely alliance bound by a common purpose, found beneath the kingdom of Hallownest",
+    finalHint: "Founder"
   },
   {
     answer: "AFRO",
-    hint: "The general population is overly saddened by the near funeral of this. The loss of this might just be a direct betrayal of Gavin.",
+    hint: "The Near Funeral of This Higher Entity Overly saddens the General Population. The Loss of This Might be a Direct Betrayal of Gavin.",
     finalHint: "Goodluck charm"
   },
   {
     answer: "TISM",
-    hint: "Us and the spectrum heavily ponders for the day you confirm this about yourself (The cap says what)",
+    hint: "Us and the Spectrum Heavily Ponder For the Day You Confirm This About Yourself (The Cap Says What)",
     finalHint: "AU____"
   },
   {
     answer: "ALOLAN VULPIX",
-    hint: " YOUR FAV Pokemon (Hang Methira and Raashid if this is wrong)",
-    finalHint: "Look at the theme"
+    hint: " YOUR FAV Pokemon (Hang Methira and Raashid if it's wrong)",
+    finalHint: "Web Theme"
   },
   {
    answer: "GIRLY POPS",
-    hint: "You’re now officially indicted as one of the few __ 🎀 Still below Gavin ofc (Had to mention him twice)",
-    finalHint: "We two collect them one by one" 
+    hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
+    finalHint: "We collect them one by one" 
   }
 ];
 
