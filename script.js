@@ -98,7 +98,7 @@ const FADE_MS = 400;    // text fade-out time before a new line appears
 const introLines = [
   { text: "Senuka Was a Girl in a Village Doing Alright",        time: 6 },
   { text: "Then He Became a Performative Alpha Male Overnight",  time: 9 },
-  { text: "Now He's Gotta Learn How to Do it Right",             time: 12 },
+  { text: "Now He's Gotta Figure Out How to Do it Right",         time: 12 },
   { text: "So Much to Learn and See.....",                       time: 15 },
   { text: "To Officially Test His Performativeness",             time: 16.5 },
   { text: "Visakha 01 & 01 Proudly Present,",                 time: 22 },
