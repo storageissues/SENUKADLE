@@ -11,7 +11,7 @@ const puzzles = [
   },
   {
     answer: "TEAM CHERRY",
-    hint: "Senuka: A Man Very Performative. Here is a Hint:  An unlikely alliance bound by a common purpose, found beneath the kingdom of Hallownest",
+    hint: "Senuka: A Man Very Performative. Here is a Hint to Match it:  An unlikely alliance bound by a common purpose, found beneath the kingdom of Hallownest",
     finalHint: "Founder"
   },
   {
