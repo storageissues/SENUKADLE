@@ -208,6 +208,9 @@ async function startIntro() {
   const music = document.getElementById("intro-music");
 
   document.getElementById("start-intro").style.display = "none";
+  const endAudio = document.getElementById("end-music");
+  endAudio.volume = 0;
+  endAudio.play().then(() => endAudio.pause()).catch(() => {});
 
 music.currentTime = 0;
 music.volume = 1;
@@ -471,9 +474,45 @@ function startConfetti() {
 
 
 // Final birthday screen
-function finishGame() {
+
+// END MUSIC
+const END_START = 49;     // loop starts at 0:49
+const END_STOP = 65;      // loop ends at 1:05
+const END_FADE_MS = 3000; // fade-in time
+const END_VOLUME = 1;     // 0 to 1
+
+let endLoopTimer = null;
+
+function startEndMusic() {
+  const music = document.getElementById("end-music");
+
+  music.currentTime = END_START;
+  music.volume = 0;
+  music.play().catch(err => console.error("End music failed:", err));
+
+  // fade in
+  const fadeStart = Date.now();
+  const fade = setInterval(() => {
+    const p = Math.min(1, (Date.now() - fadeStart) / END_FADE_MS);
+    music.volume = p * END_VOLUME;
+    if (p >= 1) clearInterval(fade);
+  }, 50);
+
+  // loop 0:49 to 1:05
+  clearInterval(endLoopTimer);
+  endLoopTimer = setInterval(() => {
+    if (music.currentTime >= END_STOP || music.ended) {
+      music.currentTime = END_START;
+      if (music.paused) music.play();
+    }
+  }, 50);
+}
+
+
+  function finishGame() {
+  startEndMusic();
   document.querySelector("h1").style.display = "none";
-document.querySelectorAll("p").forEach(p => {
+  document.querySelectorAll("p").forEach(p => {
   p.style.display = "none";
 });
   startConfetti();
