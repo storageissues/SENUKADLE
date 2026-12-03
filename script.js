@@ -110,32 +110,31 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 //BOWS
 let bowTimer = null;
 
-function startBows(text, screen) {
+function startBows(text) {
   const rect = text.getBoundingClientRect();
   const midY = rect.top + rect.height / 2;
 
   bowTimer = setInterval(() => {
     const bow = document.createElement("div");
-    bow.className = "bow";
     bow.textContent = "🎀";
-
-    // spawn somewhere along the title
+    bow.style.position = "fixed";
+    bow.style.pointerEvents = "none";
+    bow.style.zIndex = "1002";
     bow.style.left = (rect.left + Math.random() * rect.width) + "px";
     bow.style.top = (midY + (Math.random() - 0.5) * rect.height * 0.5) + "px";
     bow.style.fontSize = (22 + Math.random() * 26) + "px";
-    screen.appendChild(bow);
+    bow.className = "bow";
+    document.body.appendChild(bow);
 
-    // random direction to fly out in
     const angle = Math.random() * Math.PI * 2;
     const dist = 80 + Math.random() * 140;
     const dx = Math.cos(angle) * dist;
     const dy = Math.sin(angle) * dist - 40;
-    const rot = (Math.random() - 0.5) * 120;
 
     bow.animate([
-      { transform: "translate(-50%, -50%) scale(0) rotate(0deg)", opacity: 0 },
-      { transform: `translate(calc(-50% + ${dx * 0.4}px), calc(-50% + ${dy * 0.4}px)) scale(1.3) rotate(${rot * 0.5}deg)`, opacity: 1, offset: 0.3 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${rot}deg)`, opacity: 0 }
+      { transform: "translate(-50%, -50%) scale(0)", opacity: 0 },
+      { transform: "translate(-50%, -50%) scale(1.3)", opacity: 1, offset: 0.2 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 }
     ], { duration: 1400, easing: "ease-out" });
 
     setTimeout(() => bow.remove(), 1400);
@@ -216,7 +215,7 @@ try {
       text.textContent = line.text;
       text.classList.toggle("title", line.text === "SENUKADLE");
       text.classList.add("show");
-      if (line.text === "SENUKADLE") startBows(text, screen);
+     if (line.text === "SENUKADLE") startBows(text);
     }, FADE_MS);
   }
 
