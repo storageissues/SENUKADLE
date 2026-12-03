@@ -174,21 +174,25 @@ async function openDoors(screen, text) {
   stopBows();   // <- add this
   const cs = getComputedStyle(text);
 
-  function makeDoor(side) {
+    function makeDoor(side) {
     const door = document.createElement("div");
     door.className = "door door-" + side;
+    door.style.background = getComputedStyle(screen).backgroundColor; // same purple as the intro
 
     const inner = document.createElement("div");
     inner.className = "door-inner";
 
-    // copy of the title, styled like the real one
+    // copy of the title, styled and sized exactly like the real one
     const copy = document.createElement("div");
     copy.textContent = text.textContent;
+    copy.style.width = text.offsetWidth + "px";      // same width, so "2026" wraps the same way
+    copy.style.textAlign = "center";
     copy.style.color = cs.color;
     copy.style.fontSize = cs.fontSize;
     copy.style.fontWeight = cs.fontWeight;
     copy.style.fontFamily = cs.fontFamily;
     copy.style.letterSpacing = cs.letterSpacing;
+    copy.style.lineHeight = cs.lineHeight;
 
     inner.appendChild(copy);
     door.appendChild(inner);
