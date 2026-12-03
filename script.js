@@ -100,9 +100,9 @@ const introLines = [
   { text: "Then He Became a Performative Alpha Male Overnight",  time: 9 },
   { text: "Now He's Gotta Learn How to Do it Right",             time: 12 },
   { text: "So Much to Learn and See.....",                       time: 15 },
-  { text: "To Officially Test His Performativeness",                   time: 16.5 },
+  { text: "To Officially Test His Performativeness",             time: 16.5 },
   { text: "Visakha 01 and 01 Proudly Present,",                 time: 22 },
-  { text: "SENUKADLE 2026",                                           time: 29}
+  { text: "SENUKADLE 2026",                                     time: 29, title: true }
 ];
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -213,9 +213,9 @@ try {
     text.classList.remove("show");
     setTimeout(() => {
       text.textContent = line.text;
-      text.classList.toggle("title", line.text === "SENUKADLE");
+      text.classList.toggle("title", Boolean(line.title));
       text.classList.add("show");
-     if (line.text === "SENUKADLE 2026") startBows(text);
+      if (line.title) startBows(text);
     }, FADE_MS);
   }
 
