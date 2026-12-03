@@ -96,19 +96,60 @@ const FADE_MS = 400;    // text fade-out time before a new line appears
 
 // Times are when each lyric should be fully visible, in seconds
 const introLines = [
-  { text: "Senuka was a girl in a village doing alright",        time: 6 },
-  { text: "Then he became a performative alpha male overnight",  time: 9 },
-  { text: "Now he's gotta learn how to do it right",             time: 12 },
-  { text: "So much to learn and see.....",                       time: 15 },
-  { text: "Time to test his performativeness",                   time: 16.5 },
-  { text: "Visakha 01 and 01 proudly presents,",                 time: 22 },
-  { text: "SENUKADLE",                                           time: 29}
+  { text: "Senuka Was a Girl in a Village Doing Alright",        time: 6 },
+  { text: "Then He Became a Performative Alpha Male Overnight",  time: 9 },
+  { text: "Now He's Gotta Learn How to Do it Right",             time: 12 },
+  { text: "So Much to Learn and See.....",                       time: 15 },
+  { text: "To Officially Test His Performativeness",                   time: 16.5 },
+  { text: "Visakha 01 and 01 Proudly Present,",                 time: 22 },
+  { text: "SENUKADLE 2026",                                           time: 29}
 ];
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+//BOWS
+let bowTimer = null;
+
+function startBows(text, screen) {
+  const rect = text.getBoundingClientRect();
+  const midY = rect.top + rect.height / 2;
+
+  bowTimer = setInterval(() => {
+    const bow = document.createElement("div");
+    bow.className = "bow";
+    bow.textContent = "🎀";
+
+    // spawn somewhere along the title
+    bow.style.left = (rect.left + Math.random() * rect.width) + "px";
+    bow.style.top = (midY + (Math.random() - 0.5) * rect.height * 0.5) + "px";
+    bow.style.fontSize = (22 + Math.random() * 26) + "px";
+    screen.appendChild(bow);
+
+    // random direction to fly out in
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 80 + Math.random() * 140;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 40;
+    const rot = (Math.random() - 0.5) * 120;
+
+    bow.animate([
+      { transform: "translate(-50%, -50%) scale(0) rotate(0deg)", opacity: 0 },
+      { transform: `translate(calc(-50% + ${dx * 0.4}px), calc(-50% + ${dy * 0.4}px)) scale(1.3) rotate(${rot * 0.5}deg)`, opacity: 1, offset: 0.3 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: 1400, easing: "ease-out" });
+
+    setTimeout(() => bow.remove(), 1400);
+  }, 120);
+}
+
+function stopBows() {
+  clearInterval(bowTimer);
+  bowTimer = null;
+  document.querySelectorAll(".bow").forEach(b => b.remove());
+}
 //DOORS
 async function openDoors(screen, text) {
+  stopBows();   // <- add this
   const cs = getComputedStyle(text);
 
   function makeDoor(side) {
@@ -175,6 +216,7 @@ try {
       text.textContent = line.text;
       text.classList.toggle("title", line.text === "SENUKADLE");
       text.classList.add("show");
+      if (line.text === "SENUKADLE") startBows(text, screen);
     }, FADE_MS);
   }
 
