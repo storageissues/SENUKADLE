@@ -171,52 +171,36 @@ function stopBows() {
 }
 //DOORS
 async function openDoors(screen, text) {
-  stopBows();   // <- add this
-  const cs = getComputedStyle(text);
+  stopBows();   // removes the bows from the screen before we copy it
 
-    function makeDoor(side) {
-    const door = document.createElement("div");
-    door.className = "door door-" + side;
-    door.style.background = getComputedStyle(screen).backgroundColor; // same purple as the intro
+  function makeHalf(side) {
+    const half = screen.cloneNode(true);
 
-    const inner = document.createElement("div");
-    inner.className = "door-inner";
+    const btn = half.querySelector("#start-intro");
+    if (btn) btn.remove();
 
-    // copy of the title, styled and sized exactly like the real one
-    const copy = document.createElement("div");
-    copy.textContent = text.textContent;
-    copy.style.width = text.offsetWidth + "px";      // same width, so "2026" wraps the same way
-    copy.style.textAlign = "center";
-    copy.style.color = cs.color;
-    copy.style.fontSize = cs.fontSize;
-    copy.style.fontWeight = cs.fontWeight;
-    copy.style.fontFamily = cs.fontFamily;
-    copy.style.letterSpacing = cs.letterSpacing;
-    copy.style.lineHeight = cs.lineHeight;
-
-    inner.appendChild(copy);
-    door.appendChild(inner);
-    document.body.appendChild(door);
-    return door;
+    half.style.zIndex = "1001";
+    half.style.clipPath = side === "left" ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)";
+    half.style.transition = "transform 1.2s cubic-bezier(0.77, 0, 0.18, 1)";
+    document.body.appendChild(half);
+    return half;
   }
 
-  const left = makeDoor("left");
-  const right = makeDoor("right");
+  const left = makeHalf("left");
+  const right = makeHalf("right");
 
-  displayPuzzle();              // set up the Wordle underneath
-  screen.style.display = "none"; // the doors now cover the screen
+  displayPuzzle();                 // set up the Wordle underneath
+  screen.style.display = "none";   // the two halves now cover the page
 
-  void left.offsetWidth;        // forces the browser to register the starting position
+  void left.offsetWidth;           // lets the browser register the start position
 
-  left.classList.add("open");
-  right.classList.add("open");
+  left.style.transform = "translateX(-100%)";
+  right.style.transform = "translateX(100%)";
 
-  await sleep(1300);            // wait for the slide to finish
+  await sleep(1300);
   left.remove();
   right.remove();
 }
-
-
 //INTRO
 async function startIntro() {
   const screen = document.getElementById("intro-screen");
