@@ -107,6 +107,50 @@ const introLines = [
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+//DOORS
+async function openDoors(screen, text) {
+  const cs = getComputedStyle(text);
+
+  function makeDoor(side) {
+    const door = document.createElement("div");
+    door.className = "door door-" + side;
+
+    const inner = document.createElement("div");
+    inner.className = "door-inner";
+
+    // copy of the title, styled like the real one
+    const copy = document.createElement("div");
+    copy.textContent = text.textContent;
+    copy.style.color = cs.color;
+    copy.style.fontSize = cs.fontSize;
+    copy.style.fontWeight = cs.fontWeight;
+    copy.style.fontFamily = cs.fontFamily;
+    copy.style.letterSpacing = cs.letterSpacing;
+
+    inner.appendChild(copy);
+    door.appendChild(inner);
+    document.body.appendChild(door);
+    return door;
+  }
+
+  const left = makeDoor("left");
+  const right = makeDoor("right");
+
+  displayPuzzle();              // set up the Wordle underneath
+  screen.style.display = "none"; // the doors now cover the screen
+
+  void left.offsetWidth;        // forces the browser to register the starting position
+
+  left.classList.add("open");
+  right.classList.add("open");
+
+  await sleep(1300);            // wait for the slide to finish
+  left.remove();
+  right.remove();
+}
+
+
+//INTRO
 async function startIntro() {
   const screen = document.getElementById("intro-screen");
   const text = document.getElementById("intro-text");
@@ -160,11 +204,11 @@ try {
     }, 50);
   });
 
-  await sleep(2000); // let "SENUKADLE" sit on screen after the music stops
-
-  screen.style.display = "none";
-  displayPuzzle();
+    await sleep(2000);
+  await openDoors(screen, text);
 }
+
+
 // Start a puzzle
 function displayPuzzle() {
   attempts = 0;
