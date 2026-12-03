@@ -99,10 +99,10 @@ const introLines = [
   { text: "Senuka Was a Girl in a Village Doing Alright",        time: 6 },
   { text: "Then He Became a Performative Alpha Male Overnight",  time: 9 },
   { text: "Now He's Gotta Figure Out How to Do it Right",         time: 12 },
-  { text: "So Much to Learn and See.....",                       time: 15 },
+  { text: "So Much to Learn and See...",                       time: 15 },
   { text: "To Officially Test His Performativeness",             time: 16.5 },
   { text: "Visakha 01 & 01 Proudly Present,",                 time: 22 },
-  { text: "SENUKADLE 2026",                                     time: 29, title: true }
+  { text: "SENUKADLE 2026",                                     time: 28.5, title: true }
 ];
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
