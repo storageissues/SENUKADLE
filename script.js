@@ -477,36 +477,51 @@ function startConfetti() {
 // Final birthday screen
 
 // END MUSIC
-const END_START = 50;     // loop starts at 0:49
+const END_START = 49;     // loop starts at 0:49
 const END_STOP = 65;      // loop ends at 1:05
 const END_FADE_MS = 3000; // fade-in time
 const END_VOLUME = 1;     // 0 to 1
 
 let endLoopTimer = null;
+let endFadeTimer = null;
 
 function startEndMusic() {
+  const intro = document.getElementById("intro-music");
   const music = document.getElementById("end-music");
 
-  music.currentTime = END_START;
-  music.volume = 0;
-  music.play().catch(err => console.error("End music failed:", err));
-
-  // fade in
-  const fadeStart = Date.now();
-  const fade = setInterval(() => {
-    const p = Math.min(1, (Date.now() - fadeStart) / END_FADE_MS);
-    music.volume = p * END_VOLUME;
-    if (p >= 1) clearInterval(fade);
-  }, 50);
-
-  // loop 0:49 to 1:05
+  // 1. silence everything first, including any earlier run of the end music
+  intro.pause();
+  music.pause();
   clearInterval(endLoopTimer);
-  endLoopTimer = setInterval(() => {
-    if (music.currentTime >= END_STOP || music.ended) {
-      music.currentTime = END_START;
-      if (music.paused) music.play();
-    }
-  }, 50);
+  clearInterval(endFadeTimer);
+  music.volume = 0;
+
+  // 2. only start once the song can actually jump to 0:49
+  function begin() {
+    music.currentTime = END_START;
+    music.play().catch(err => console.error("End music failed:", err));
+
+    const fadeStart = Date.now();
+    endFadeTimer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - fadeStart) / END_FADE_MS);
+      music.volume = p * END_VOLUME;
+      if (p >= 1) clearInterval(endFadeTimer);
+    }, 50);
+
+    endLoopTimer = setInterval(() => {
+      if (music.currentTime >= END_STOP || music.ended) {
+        music.currentTime = END_START;
+        if (music.paused) music.play();
+      }
+    }, 50);
+  }
+
+  if (music.readyState >= 1) {
+    begin();
+  } else {
+    music.addEventListener("loadedmetadata", begin, { once: true });
+    music.load();
+  }
 }
 
 
