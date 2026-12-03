@@ -260,3 +260,11 @@ input:disabled {
 
 .door-left.open  { transform: translateX(-100%); }
 .door-right.open { transform: translateX(100%); }
+
+
+.bow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1002;
+  line-height: 1;
+}
