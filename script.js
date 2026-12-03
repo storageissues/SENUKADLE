@@ -502,6 +502,7 @@ birthday.innerHTML = `
   <p class="warning">(Pls Don't Turn Into a Serial Baby Killer)</p>
 
   <p class="signature">- VISAKHIAN 01 & 01 -</p>
+ <img id="birthday-pic" src="birthday.jpg" alt="...">
 `;
 
 birthday.style.color = "#131B2B";
@@ -526,7 +527,14 @@ signature.style.fontSize = "13px";
 signature.style.marginTop = "20px";
 signature.style.color = " #5B91A3";
 signature.style.fontWeight = "bold";
-
+  
+const pic = birthday.querySelector("#birthday-pic");
+pic.style.display = "block";
+pic.style.maxWidth = "100%";
+pic.style.maxHeight = "320px";
+pic.style.margin = "20px auto 0";
+pic.style.borderRadius = "12px";
+  
 board.appendChild(birthday);
 
 }
