@@ -215,7 +215,7 @@ try {
       text.textContent = line.text;
       text.classList.toggle("title", line.text === "SENUKADLE");
       text.classList.add("show");
-     if (line.text === "SENUKADLE") startBows(text);
+     if (line.text === "SENUKADLE 2026") startBows(text);
     }, FADE_MS);
   }
 
