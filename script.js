@@ -10,7 +10,7 @@ const puzzles = [
     finalHint: "Red, Orange, Yellow, Green..."
   },
   {
-    answer: "Shaw",
+    answer: "SHAW",
     hint: "It’s a bug language from the game - Raashid",
     finalHint: "After a Boss fight....",
   },
