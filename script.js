@@ -10,14 +10,14 @@ const puzzles = [
     finalHint: "Red, Orange, Yellow, Green..."
   },
   {
-    answer: "TEAM CHERRY",
-    hint: "Senuka: A Man Very Performative. Here is a Hint to Match it:  An unlikely alliance bound by a common purpose, found beneath the kingdom of Hallownest",
-    finalHint: "Founder"
+    answer: "Shaw",
+    hint: "It’s a bug language from the game - Raashid",
+    finalHint: "After a Boss fight....",
   },
   {
     answer: "AFRO",
     hint: "The Near Funeral of This Higher Entity Overly saddens the General Population. The Loss of This Might be a Direct Betrayal of Gavin.",
-    finalHint: "Goodluck charm"
+    finalHint: "Good luck charm"
   },
   {
     answer: "TISM",
@@ -26,7 +26,7 @@ const puzzles = [
   },
   {
     answer: "ALOLAN VULPIX",
-    hint: " YOUR FAV Pokemon (Hang Methira and Raashid if it's wrong)",
+    hint: " Senuka: A Man Very Performative. Name your fav Pokemon (Hang Methira and Raashid if it's wrong)",
     finalHint: "Web Theme"
   },
   {
@@ -36,12 +36,23 @@ const puzzles = [
   
   },
     {
-   answer: "GIRLY POPS",
-    hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
-    finalHint: "We collect them one by one" 
+   answer: "PADDLE",
+    hint: "Senuka may be a Victorian girl, but he surprisingly occasionally engages in moving his limbs",
+    finalHint: "Not pickle"  
+  },
+     {
+   answer: "SERIOUS",
+    hint: "On this very day you spread the gospel to Visakha 1 and Visakha 1. They now spread your words of wisdom on gambling to their loved ones 🔥🔥🔥",
+    finalHint: "WSDC" 
   
-  }
+  }, 
+  {
+   answer: "HAPPY BIRTHDAY",
+    hint: "",
+    finalHint: "HMMMMMMM" 
+  },
 ];
+
 
 let currentPuzzle = 0;
 let attempts = 0;
