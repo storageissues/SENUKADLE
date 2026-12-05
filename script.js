@@ -87,19 +87,19 @@ function getLetterSlots() {
 }
 // Create six empty rows
 
+// Create six empty rows (spaces become ash boxes)
 function createBoard() {
   board.innerHTML = "";
 
-  const answerLength =
-    normalise(puzzles[currentPuzzle].answer).length;
+  const full = puzzles[currentPuzzle].answer.toUpperCase();
 
   for (let r = 0; r < 6; r++) {
     const row = document.createElement("div");
     row.className = "guess-row";
 
-    for (let c = 0; c < answerLength; c++) {
+    for (let c = 0; c < full.length; c++) {
       const tile = document.createElement("div");
-      tile.className = "tile";
+      tile.className = /[A-Z]/.test(full[c]) ? "tile" : "tile space";
       row.appendChild(tile);
     }
 
@@ -111,24 +111,22 @@ function createBoard() {
 function updateCurrentRow() {
   if (gameLocked) return;
 
-  const answerLength =
-    normalise(puzzles[currentPuzzle].answer).length;
+  const slots = getLetterSlots();
 
-  let letters = normalise(input.value).slice(0, answerLength);
-
+  let letters = normalise(input.value).slice(0, slots.length);
   input.value = letters;
 
   const row = board.children[attempts];
-
   if (!row) return;
 
-  for (let i = 0; i < answerLength; i++) {
-    const tile = row.children[i];
-
+  for (let i = 0; i < slots.length; i++) {
+    const tile = row.children[slots[i]];
     tile.textContent = letters[i] || "";
     tile.classList.toggle("filled", Boolean(letters[i]));
   }
 }
+
+
 const INTRO_END = 35;   // song stops at 0:28
 const FADE_MS = 400;    // text fade-out time before a new line appears
 
@@ -380,9 +378,10 @@ function submitGuess() {
   const tiles = row.children;
 
   const colours = getTileColours(guess, answer);
+  const slots = getLetterSlots();
 
   for (let i = 0; i < answer.length; i++) {
-    const tile = tiles[i];
+    const tile = tiles[slots[i]];
 
     tile.style.animationDelay = (i * 0.12) + "s";
 
