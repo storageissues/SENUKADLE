@@ -271,13 +271,17 @@ try {
 
     if (line.image) {
       img.src = line.image;
-      img.classList.add("show");
+      img.style.display = "block";
+      // tiny delay so the fade-in still plays
+      requestAnimationFrame(() => img.classList.add("show"));
+    } else {
+      img.style.display = "none";   // no picture: remove its space so the text centres
     }
 
     if (line.title) startBows(text);
   }, FADE_MS);
-  }
-
+}
+  
   await new Promise(resolve => {
     let next = 0;
 
