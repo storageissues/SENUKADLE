@@ -70,6 +70,7 @@ let gameLocked = false;
 const board = document.getElementById("game-board");
 const input = document.getElementById("guess-input");
 const message = document.getElementById("message");
+const img = document.getElementById("intro-image");
 
 function normalise(word) {
   return word.toUpperCase().replace(/[^A-Z]/g, "");
@@ -260,13 +261,21 @@ try {
 }
 
   function showLine(line) {
-    text.classList.remove("show");
-    setTimeout(() => {
-      text.textContent = line.text;
-      text.classList.toggle("title", Boolean(line.title));
-      text.classList.add("show");
-      if (line.title) startBows(text);
-    }, FADE_MS);
+  text.classList.remove("show");
+  img.classList.remove("show");
+
+  setTimeout(() => {
+    text.textContent = line.text;
+    text.classList.toggle("title", Boolean(line.title));
+    text.classList.add("show");
+
+    if (line.image) {
+      img.src = line.image;
+      img.classList.add("show");
+    }
+
+    if (line.title) startBows(text);
+  }, FADE_MS);
   }
 
   await new Promise(resolve => {
@@ -663,3 +672,4 @@ input.addEventListener("keydown", function(event) {
 // Start game
 //introbutton
 new Image().src = "birthday-small.jpg";
+introLines.forEach(l => { if (l.image) new Image().src = l.image; });
