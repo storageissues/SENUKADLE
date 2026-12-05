@@ -75,7 +75,18 @@ function normalise(word) {
   return word.toUpperCase().replace(/[^A-Z]/g, "");
 }
 
+
+// which tile positions are letters (spaces are skipped)
+function getLetterSlots() {
+  const slots = [];
+  const full = puzzles[currentPuzzle].answer.toUpperCase();
+  for (let i = 0; i < full.length; i++) {
+    if (/[A-Z]/.test(full[i])) slots.push(i);
+  }
+  return slots;
+}
 // Create six empty rows
+
 function createBoard() {
   board.innerHTML = "";
 
