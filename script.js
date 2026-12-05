@@ -50,7 +50,7 @@ const puzzles = [
   },
   
   {
-   answer: "GIRLY POPS",
+   answer: "GIRLYPOPS",
     hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
     finalHint: "We Collect Them One by One"  
   },
