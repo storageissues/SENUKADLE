@@ -279,9 +279,9 @@ input:disabled {
 }
 
 #intro-image {
-  display: block;
+  display: none;                  /* hidden unless a lyric has a picture */
   flex-shrink: 0;
-  height: 340px !important;       /* middle size: 240px was small, 480px too big */
+  height: 340px !important;
   max-height: 50vh;
   width: auto;
   max-width: 90vw;
