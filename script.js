@@ -1,51 +1,60 @@
 const puzzles = [
   {
     answer: "CAMEO",
-    hint: "The OG Debating Ship - LKA's 26 Failed Us (We Support Long Distance ✊🏽✊🏽)",
+    hint: "The OG Debating Ship - LK's 26 Failed Us. We Support Long Distance ✊🏽✊🏽 ( SENUKA _____ ) ",
     finalHint: "Travelled 7000 kms to see u 🤳🏽🤳🏽",
   },
   {
     answer: "RUBIKS",
-    hint: "One of Your Only Other Passions Except for Debating. Yes, He Has Other Passions!!! (Praying for Kaveesha)",
+    hint: "One of Senuka's Only Other Passions Except for Debating. Yes, He Has Other Passions!!! (Praying for Kaveesha)",
     finalHint: "Red, Orange, Yellow, Green..."
   },
-  {
-    answer: "SHAW",
-    hint: "It’s a bug language from the game - Raashid",
-    finalHint: "After a Boss fight....",
-  },
+  
   {
     answer: "AFRO",
     hint: "The Near Funeral of This Higher Entity Overly saddens the General Population. The Loss of This Might be a Direct Betrayal of Gavin.",
     finalHint: "Good luck charm"
   },
+
+
+   {
+    answer: "SHAW",
+    hint: "It’s a Bug Language From the Game - Raashid",
+    finalHint: "After a Boss fight...."
+  },
+  
   {
     answer: "TISM",
     hint: "Us and the Spectrum Heavily Ponder For the Day You Confirm This About Yourself (The Cap Says What)",
     finalHint: "AU____"
   },
-  {
-    answer: "ALOLAN VULPIX",
-    hint: " Senuka: A Man Very Performative. Name your fav Pokemon (Hang Methira and Raashid if it's wrong)",
-    finalHint: "Web Theme"
+
+   { 
+      answer: "SERIOUS",
+    hint: "On this very day you spread the gospel to Visakha 1 and Visakha 1. They now spread your words of wisdom on gambling to their loved ones 🔥🔥🔥",
+    finalHint: "WSDC"
+    
   },
+  
+   {
+     answer: "ALOLAN VULPIX",
+    hint: " Senuka: A Man Very Performative. Name His Fav Pokemon (Hang Methira and Raashid If It's Wrong)",
+    finalHint: "Web Theme"
+   
+  },
+
+    {
+   answer: "PICKLE",
+    hint: "Senuka May Be a Victorian Girl, But He Surprisingly Occasionally Engages in Moving His Limbs",
+    finalHint: "Not Paddle"  
+  },
+  
   {
    answer: "GIRLY POPS",
     hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
-    finalHint: "We collect them one by one" 
-  
+    finalHint: "We Collect Them One by One"  
   },
-    {
-   answer: "PADDLE",
-    hint: "Senuka may be a Victorian girl, but he surprisingly occasionally engages in moving his limbs",
-    finalHint: "Not pickle"  
-  },
-     {
-   answer: "SERIOUS",
-    hint: "On this very day you spread the gospel to Visakha 1 and Visakha 1. They now spread your words of wisdom on gambling to their loved ones 🔥🔥🔥",
-    finalHint: "WSDC" 
-  
-  }, 
+     
   {
    answer: "HAPPY BIRTHDAY",
     hint: "",
@@ -494,7 +503,7 @@ function startConfetti() {
 // Final birthday screen
 
 // END MUSIC
-const END_FADE_MS = 1000;      // fade-in time
+const END_FADE_MS = 2000;      // fade-in time
 const END_FADEOUT_SEC = 4;     // fade-out length at the end of the song
 const END_VOLUME = 1;          // 0 to 1
 
@@ -505,20 +514,31 @@ function startEndMusic() {
   const intro = document.getElementById("intro-music");
   const music = document.getElementById("end-music");
 
-  // silence everything first, including any earlier run
   intro.pause();
   music.pause();
   clearInterval(endFadeTimer);
   clearInterval(endWatchTimer);
 
-  music.loop = false;
-  music.currentTime = 0;
-  music.volume = 0;
-  music.play().catch(err => console.error("End music failed:", err));
+  music.loop = false;   // we restart it ourselves so the fades still work
 
-  const startTime = Date.now();
+  let startTime = Date.now();
+
+  function play() {
+    music.currentTime = 0;
+    music.volume = 0;
+    startTime = Date.now();
+    music.play().catch(err => console.error("End music failed:", err));
+  }
+
+  play();
 
   endWatchTimer = setInterval(() => {
+    // song finished, so start it again
+    if (music.ended) {
+      play();
+      return;
+    }
+
     const fadeIn = Math.min(1, (Date.now() - startTime) / END_FADE_MS);
     let vol = fadeIn;
 
@@ -531,8 +551,6 @@ function startEndMusic() {
     }
 
     music.volume = vol * END_VOLUME;
-
-    if (music.ended) clearInterval(endWatchTimer);
   }, 50);
 }
 
