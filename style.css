@@ -280,7 +280,7 @@ input:disabled {
 
 #intro-image {
   display: block;
-  height: 240px;          /* space is always reserved, so the text doesn't jump */
+  height: 480px;          /* space is always reserved, so the text doesn't jump */
   max-width: 85vw;
   object-fit: contain;
   margin-top: 20px;
