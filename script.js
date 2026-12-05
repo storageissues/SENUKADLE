@@ -494,51 +494,46 @@ function startConfetti() {
 // Final birthday screen
 
 // END MUSIC
-const END_START = 49;     // loop starts at 0:49
-const END_STOP = 65;      // loop ends at 1:05
-const END_FADE_MS = 3000; // fade-in time
-const END_VOLUME = 1;     // 0 to 1
+const END_FADE_MS = 1000;      // fade-in time
+const END_FADEOUT_SEC = 4;     // fade-out length at the end of the song
+const END_VOLUME = 1;          // 0 to 1
 
-let endLoopTimer = null;
 let endFadeTimer = null;
+let endWatchTimer = null;
 
 function startEndMusic() {
   const intro = document.getElementById("intro-music");
   const music = document.getElementById("end-music");
 
-  // 1. silence everything first, including any earlier run of the end music
+  // silence everything first, including any earlier run
   intro.pause();
   music.pause();
-  clearInterval(endLoopTimer);
   clearInterval(endFadeTimer);
+  clearInterval(endWatchTimer);
+
+  music.loop = false;
+  music.currentTime = 0;
   music.volume = 0;
+  music.play().catch(err => console.error("End music failed:", err));
 
-  // 2. only start once the song can actually jump to 0:49
-  function begin() {
-    music.currentTime = END_START;
-    music.play().catch(err => console.error("End music failed:", err));
+  const startTime = Date.now();
 
-    const fadeStart = Date.now();
-    endFadeTimer = setInterval(() => {
-      const p = Math.min(1, (Date.now() - fadeStart) / END_FADE_MS);
-      music.volume = p * END_VOLUME;
-      if (p >= 1) clearInterval(endFadeTimer);
-    }, 50);
+  endWatchTimer = setInterval(() => {
+    const fadeIn = Math.min(1, (Date.now() - startTime) / END_FADE_MS);
+    let vol = fadeIn;
 
-    endLoopTimer = setInterval(() => {
-      if (music.currentTime >= END_STOP || music.ended) {
-        music.currentTime = END_START;
-        if (music.paused) music.play();
+    // fade out over the last few seconds
+    if (music.duration && isFinite(music.duration)) {
+      const left = music.duration - music.currentTime;
+      if (left < END_FADEOUT_SEC) {
+        vol = Math.min(vol, Math.max(0, left / END_FADEOUT_SEC));
       }
-    }, 50);
-  }
+    }
 
-  if (music.readyState >= 1) {
-    begin();
-  } else {
-    music.addEventListener("loadedmetadata", begin, { once: true });
-    music.load();
-  }
+    music.volume = vol * END_VOLUME;
+
+    if (music.ended) clearInterval(endWatchTimer);
+  }, 50);
 }
 
 
