@@ -277,3 +277,20 @@ input:disabled {
   background: #B8BCC0;      /* ash */
   border-color: #B8BCC0;
 }
+
+#intro-image {
+  display: block;
+  height: 240px;          /* space is always reserved, so the text doesn't jump */
+  max-width: 85vw;
+  object-fit: contain;
+  margin-top: 20px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+#intro-image.show {
+  opacity: 1;
+}
