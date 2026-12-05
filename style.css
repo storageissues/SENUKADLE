@@ -271,3 +271,9 @@ input:disabled {
   z-index: 1002;
   line-height: 1;
 }
+
+
+.tile.space {
+  background: #B8BCC0;      /* ash */
+  border-color: #B8BCC0;
+}
