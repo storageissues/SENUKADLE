@@ -19,7 +19,7 @@ const puzzles = [
 
    {
     answer: "SHAW",
-    hint: "It’s a Bug Language From the Game - Raashid",
+    hint: "'Bug Language From the Game' - Raashid",
     finalHint: "After a Boss fight...."
   },
   
