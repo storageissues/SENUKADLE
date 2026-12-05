@@ -25,13 +25,13 @@ const puzzles = [
   
   {
     answer: "TISM",
-    hint: "Us and the Spectrum Heavily Ponder For the Day You Confirm This About Yourself (The Cap Says What)",
+    hint: "Us and the Spectrum Heavily Ponder For the Day Senuka Confirms This About Himself (The Cap Says What)",
     finalHint: "AU____"
   },
 
    { 
       answer: "SERIOUS",
-    hint: "On this very day you spread the gospel to Visakha 1 and Visakha 1. They now spread your words of wisdom on gambling to their loved ones 🔥🔥🔥",
+    hint: "On This Very Day, Senuka Spread the Gospel to Visakha 1 and Visakha 1. They Now Spread his Words of Wisdom on Gambling to Their Loved Ones 🔥🔥🔥",
     finalHint: "WSDC"
     
   },
@@ -51,7 +51,7 @@ const puzzles = [
   
   {
    answer: "GIRLYPOPS",
-    hint: "You’re Now Officially Indicted as One of the Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
+    hint: "Senuka is Now Officially Indicted as One of the Very Few __ 🎀 Still Below Gavin ofc (Had To Mention Him Twice)",
     finalHint: "We Collect Them One by One"  
   },
      
