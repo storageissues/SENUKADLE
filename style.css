@@ -279,9 +279,11 @@ input:disabled {
 }
 
 #intro-image {
-  #intro-image {
   display: block;
-  height: min(480px, 50vh);
+  flex-shrink: 0;
+  height: 340px !important;       /* middle size: 240px was small, 480px too big */
+  max-height: 50vh;
+  width: auto;
   max-width: 90vw;
   object-fit: contain;
   margin-top: 20px;
