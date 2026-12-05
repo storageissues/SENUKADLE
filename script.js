@@ -133,11 +133,11 @@ const FADE_MS = 400;    // text fade-out time before a new line appears
 
 // Times are when each lyric should be fully visible, in seconds
 const introLines = [
-  { text: "Senuka Was a Girl in a Village Doing Alright",        time: 6, image: "pic1.jpg" },
-  { text: "Then He Became a Performative Alpha Male Overnight",  time: 9, image: "pic2.jpg" },
-  { text: "Now He's Gotta Figure Out How to Do it Right",         time: 12, image: "pic3.jpg"},
-  { text: "So Much to Learn and See...",                       time: 15, image: "pic4.jpg" },
-  { text: "To Officially Test His Performativeness",             time: 16.5, image: "pic5.jpg"},
+  { text: "Senuka Was a Girl in a Village Doing Alright",        time: 6, image: "pic1.jpeg" },
+  { text: "Then He Became a Performative Alpha Male Overnight",  time: 9, image: "pic2.jpeg" },
+  { text: "Now He's Gotta Figure Out How to Do it Right",         time: 12, image: "pic3.jpeg"},
+  { text: "So Much to Learn and See...",                       time: 15, image: "pic4.jpeg" },
+  { text: "To Officially Test His Performativeness",             time: 16.5, image: "pic5.jpeg"},
   { text: "Visakha 01 & 01 Proudly Present,",                 time: 22 },
   { text: "SENUKADLE 2026",                                     time: 28.5, title: true }
 ];
